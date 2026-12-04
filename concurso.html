@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miss Teen World | Votación Oficial - Host Country Bolivia</title>
+    <meta name="description" content="Vota por tu candidata favorita en Miss Teen World - Host Country Bolivia." />
+    <meta property="og:title" content="Miss Teen World - Votación Oficial" />
+    <meta property="og:description" content="¡Apoya a tu candidata favorita y comparte en Instagram y Facebook!" />
+    <meta property="og:type" content="website" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-deep: #18020d;
+            --bg-magenta: #52072c;
+            --pink-glow: #ff2e88;
+            --pink-soft: #ff85bc;
+            --gold-light: #fff3b8;
+            --gold-mid: #eab844;
+            --gold-dark: #b87d14;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(255, 66, 148, 0.45) 0%, rgba(255, 66, 148, 0) 42%),
+                radial-gradient(circle at 88% 22%, rgba(230, 28, 118, 0.35) 0%, rgba(230, 28, 118, 0) 45%),
+                radial-gradient(circle at 50% 85%, rgba(186, 16, 93, 0.4) 0%, rgba(24, 2, 13, 0.95) 70%),
+                linear-gradient(160deg, #2b0317 0%, #5c0832 45%, #240213 100%);
+            overflow-x: hidden;
+        }
+
+        #sparkles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .light-beam-top {
+            position: fixed;
+            top: -120px;
+            left: -80px;
+            width: 520px;
+            height: 520px;
+            background: conic-gradient(from 115deg at 20% 20%, transparent 0deg, rgba(255, 110, 178, 0.32) 18deg, rgba(255, 220, 238, 0.45) 25deg, rgba(255, 60, 145, 0.25) 35deg, transparent 55deg);
+            filter: blur(18px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .gold-text {
+            background: linear-gradient(180deg, #fff8d6 0%, #f7d365 32%, #cf9323 68%, #fce38a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 12px rgba(247, 211, 101, 0.42));
+        }
+
+        .gold-flare-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 110, 178, 0.6) 20%, #ffe699 50%, rgba(255, 110, 178, 0.6) 80%, transparent 100%);
+            box-shadow: 0 0 16px rgba(255, 224, 130, 0.85);
+        }
+
+        .glass-card {
+            background: linear-gradient(180deg, rgba(64, 7, 36, 0.78) 0%, rgba(28, 3, 16, 0.9) 100%);
+            border: 1px solid rgba(247, 211, 101, 0.35);
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.55),
+                inset 0 0 24px rgba(255, 46, 136, 0.16);
+            backdrop-filter: blur(10px);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 226, 133, 0.8);
+            box-shadow:
+                0 18px 42px rgba(255, 46, 136, 0.28),
+                inset 0 0 28px rgba(255, 110, 178, 0.25);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fce38a 0%, #e0a628 50%, #f9d976 100%);
+            color: #2b0416;
+            font-weight: 700;
+            box-shadow: 0 4px 18px rgba(234, 184, 68, 0.45);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: scale(1.02);
+            box-shadow: 0 6px 24px rgba(255, 215, 102, 0.65);
+        }
+
+        .btn-gold:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            filter: grayscale(0.35);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, rgba(255, 46, 136, 0.35) 0%, rgba(145, 13, 75, 0.65) 100%);
+            border: 1px solid rgba(255, 133, 188, 0.45);
+            color: #ffe6f2;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pink:hover {
+            background: linear-gradient(135deg, rgba(255, 46, 136, 0.55) 0%, rgba(179, 16, 92, 0.8) 100%);
+            border-color: #ff9ec9;
+        }
+
+        .photo-frame {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #4d0729 0%, #1d0210 100%);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.45s ease;
+        }
+
+        .glass-card:hover .photo-frame img {
+            transform: scale(1.04);
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.75;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .crown-glow {
+            animation: pulseGlow 3.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="sparkles-canvas"></canvas>
+    <div class="light-beam-top"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-8 sm:py-12">
+        <!-- Encabezado Principal -->
+        <header class="text-center mb-10">
+            <div class="inline-flex items-center justify-center mb-3 crown-glow">
+                <svg width="78" height="48" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="crownGold" x1="0" y1="0" x2="120" y2="72" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF5C0" />
+                            <stop offset="50%" stop-color="#E5A922" />
+                            <stop offset="100%" stop-color="#FCE08B" />
+                        </linearGradient>
+                        <linearGradient id="crownPink" x1="60" y1="0" x2="60" y2="72" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FF5CA8" />
+                            <stop offset="100%" stop-color="#B80D5C" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M14 56L8 22L36 38L60 10L84 38L112 22L106 56H14Z" stroke="url(#crownGold)"
+                        stroke-width="3.5" fill="rgba(255,46,136,0.18)" />
+                    <path d="M16 62H104" stroke="url(#crownGold)" stroke-width="4" stroke-linecap="round" />
+                    <polygon points="60,18 66,30 60,42 54,30" fill="url(#crownPink)" stroke="#FFF3B8"
+                        stroke-width="1.5" />
+                    <polygon points="34,36 38,44 34,52 30,44" fill="url(#crownPink)" stroke="#FFF3B8"
+                        stroke-width="1.2" />
+                    <polygon points="86,36 90,44 86,52 82,44" fill="url(#crownPink)" stroke="#FFF3B8"
+                        stroke-width="1.2" />
+                    <circle cx="60" cy="7" r="3.5" fill="#FFF3B8" />
+                    <circle cx="8" cy="18" r="3" fill="#FF85BC" />
+                    <circle cx="112" cy="18" r="3" fill="#FF85BC" />
+                </svg>
+            </div>
+
+            <p class="text-xs sm:text-sm tracking-[0.38em] uppercase text-pink-200/90 font-medium mb-1">
+                HOST COUNTRY • BOLIVIA
+            </p>
+
+            <h1
+                class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider gold-text uppercase leading-tight">
+                MISS TEEN WORLD
+            </h1>
+
+            <div class="max-w-md mx-auto my-3 gold-flare-line"></div>
+
+            <p class="text-sm sm:text-base text-pink-100/90 max-w-xl mx-auto font-light">
+                Votación Oficial del Público • Selecciona a tu candidata favorita (1 voto por dispositivo) y comparte en
+                redes
+            </p>
+
+            <!-- Botones para Compartir -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <button onclick="shareForInstagram()"
+                    class="btn-pink px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 text-pink-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                    Compartir en Instagram
+                </button>
+
+                <button onclick="shareToFacebook()"
+                    class="btn-pink px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 text-pink-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+                    </svg>
+                    Compartir en Facebook
+                </button>
+            </div>
+
+            <!-- Aviso de estado del voto -->
+            <div id="vote-status-banner"
+                class="hidden mt-5 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-400/20 border border-amber-300/60 text-xs sm:text-sm text-amber-200 font-medium">
+                ✨ ¡Ya registraste tu voto en este dispositivo!
+            </div>
+        </header>
+
+        <!-- Cuadrícula de Candidatas -->
+        <main id="candidates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Renderizado por JavaScript -->
+        </main>
+
+        <!-- Pie de Página -->
+        <footer class="mt-14 pt-6 border-t border-pink-400/20 text-center text-xs text-pink-200/75">
+            <p class="font-cinzel tracking-widest text-amber-300/90 text-sm mb-1">MISS TEEN WORLD • BOLIVIA</p>
+            <p>Comparte el enlace oficial en tus Historias y Biografía de Instagram y Facebook.</p>
+        </footer>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-gradient-to-r from-pink-700 to-rose-900 border border-amber-300/70 text-white text-xs sm:text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]">
+        Mensaje
+    </div>
+
+    <script>
+        // =========================================================================
+        // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (termina en /exec)
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT';
+
+        const VOTED_KEY = 'miss_teen_world_voted_candidate_v2';
+        const DEVICE_ID_KEY = 'miss_teen_world_device_id_v2';
+
+        const CANDIDATES = [
+            { id: 1, country: 'BOLIVIA', name: 'Shandey Zegarra', photo: '158395.jpg' },
+            { id: 2, country: 'SUDÁFRICA', name: 'Khanyisa Mdaka', photo: '158394.jpg' },
+            { id: 3, country: 'MÉXICO', name: 'Kelin Saavedra', photo: '158390.jpg' },
+            { id: 4, country: 'ARGENTINA', name: 'Thais Espinoza', photo: '158392.jpg' },
+            { id: 5, country: 'ESPAÑA', name: 'Ayde Angelina Caberos Vela', photo: '158387.jpg' },
+            { id: 6, country: 'CHILE', name: 'Luciana Velasco', photo: '158384.jpg' }
+        ];
+
+        let isSubmitting = false;
+
+        function getDeviceId() {
+            let id = localStorage.getItem(DEVICE_ID_KEY);
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+                localStorage.setItem(DEVICE_ID_KEY, id);
+            }
+            return id;
+        }
+
+        function getVotedCandidateId() {
+            const val = localStorage.getItem(VOTED_KEY);
+            return val ? parseInt(val, 10) : null;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3600);
+        }
+
+        async function voteCandidate(id) {
+            if (isSubmitting) return;
+            if (getVotedCandidateId() !== null) {
+                showToast('Ya registraste tu voto desde este dispositivo.');
+                return;
+            }
+
+            const candidate = CANDIDATES.find(c => c.id === id);
+            if (!candidate) return;
+
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbybrOFCrPioSqHA22drvlZHmhhslQc-cpO-rybk-BbtAeJlJ3U9_WvDrwC7OIJe41lb/exec')) {
+                showToast('Error: falta configurar la URL de Google Sheets.');
+                return;
+            }
+
+            isSubmitting = true;
+            renderCandidates(id); // Muestra estado "Enviando..."
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        country: candidate.country,
+                        name: candidate.name,
+                        deviceId: getDeviceId()
+                    })
+                });
+
+                localStorage.setItem(VOTED_KEY, String(candidate.id));
+                showToast(`✨ ¡Voto registrado para ${candidate.name} (${candidate.country})!`);
+            } catch (err) {
+                console.error(err);
+                showToast('Error de conexión. Intenta nuevamente.');
+            } finally {
+                isSubmitting = false;
+                renderCandidates();
+            }
+        }
+
+        function shareToFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            window.open(fbUrl, '_blank', 'noopener,noreferrer,width=600,height=500');
+        }
+
+        async function shareForInstagram() {
+            const shareUrl = window.location.href;
+            const shareText = '¡Vota por tu candidata favorita en Miss Teen World - Bolivia!';
+
+            // En celulares compatibles abre el menú nativo para compartir directo a Historias/Apps
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Miss Teen World - Votación Oficial',
+                        text: shareText,
+                        url: shareUrl
+                    });
+                    return;
+                } catch (e) {
+                    // Si cancela o falla, cae al copiado normal
+                }
+            }
+
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                showToast('📋 Enlace copiado. Pégalo en tu Historia o Bio de Instagram.');
+            } catch (e) {
+                prompt('Copia este enlace para compartirlo en Instagram:', shareUrl);
+            }
+        }
+
+        function renderCandidates(loadingId = null) {
+            const grid = document.getElementById('candidates-grid');
+            const votedId = getVotedCandidateId();
+            const statusBanner = document.getElementById('vote-status-banner');
+
+            if (votedId !== null) {
+                const chosen = CANDIDATES.find(c => c.id === votedId);
+                statusBanner.textContent = chosen
+                    ? `✨ ¡Gracias! Tu voto fue registrado para ${chosen.name} (${chosen.country}).`
+                    : '✨ ¡Ya registraste tu voto en este dispositivo!';
+                statusBanner.classList.remove('hidden');
+            }
+
+            grid.innerHTML = CANDIDATES.map(c => {
+                const isVotedForThis = votedId === c.id;
+                const hasVotedAny = votedId !== null;
+                const isThisLoading = loadingId === c.id;
+
+                let btnText = `VOTAR POR ${c.country}`;
+                if (isThisLoading) btnText = 'REGISTRANDO VOTO...';
+                else if (isVotedForThis) btnText = '✓ VOTO REGISTRADO';
+                else if (hasVotedAny) btnText = 'VOTACIÓN COMPLETADA';
+
+                return `
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="photo-frame">
+              <img src="${c.photo}" alt="${c.name} - Miss ${c.country}" loading="lazy" />
+              <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1d0210] via-[#1d0210]/60 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-black/65 border border-amber-300/60 text-amber-200 backdrop-blur-sm">
+                ${c.country}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-pink-300/80 font-semibold">
+                  Miss ${c.country}
+                </p>
+                <h2 class="mt-1 font-cinzel text-lg sm:text-xl font-bold text-white leading-snug">
+                  ${c.name}
+                </h2>
+              </div>
+
+              <button
+                onclick="voteCandidate(${c.id})"
+                ${hasVotedAny || isSubmitting ? 'disabled' : ''}
+                class="mt-5 w-full py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider cursor-pointer ${isVotedForThis
+                        ? 'bg-emerald-500/25 border border-emerald-400/70 text-emerald-200 font-bold'
+                        : 'btn-gold'
+                    }"
+              >
+                ${btnText}
+              </button>
+            </div>
+          </article>
+        `;
+            }).join('');
+        }
+
+        // Animación de destellos en el fondo
+        (function initSparkles() {
+            const canvas = document.getElementById('sparkles-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, particles = [];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 1.8 + 0.6,
+                    vy: -(Math.random() * 0.35 + 0.1),
+                    alpha: Math.random(),
+                    da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (const p of particles) {
+                    p.y += p.vy;
+                    p.alpha += p.da;
+                    if (p.alpha <= 0.1 || p.alpha >= 1) p.da *= -1;
+                    if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 232, 160, ${p.alpha * 0.7})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        renderCandidates();
+    </script>
+</body>
+
+</html>
