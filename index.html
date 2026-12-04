@@ -277,18 +277,18 @@
         // =========================================================================
         // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (termina en /exec)
         // =========================================================================
-        const GOOGLE_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT';
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybrOFCrPioSqHA22drvlZHmhhslQc-cpO-rybk-BbtAeJlJ3U9_WvDrwC7OIJe41lb/exec';
 
         const VOTED_KEY = 'miss_teen_world_voted_candidate_v2';
         const DEVICE_ID_KEY = 'miss_teen_world_device_id_v2';
 
         const CANDIDATES = [
-            { id: 1, country: 'BOLIVIA', name: 'Shandey Zegarra', photo: '158395.jpg' },
-            { id: 2, country: 'SUDÁFRICA', name: 'Khanyisa Mdaka', photo: '158394.jpg' },
-            { id: 3, country: 'MÉXICO', name: 'Kelin Saavedra', photo: '158390.jpg' },
-            { id: 4, country: 'ARGENTINA', name: 'Thais Espinoza', photo: '158392.jpg' },
-            { id: 5, country: 'ESPAÑA', name: 'Ayde Angelina Caberos Vela', photo: '158387.jpg' },
-            { id: 6, country: 'CHILE', name: 'Luciana Velasco', photo: '158384.jpg' }
+            { id: 1, country: 'BOLIVIA', name: 'Shandey Zegarra', photo: 'bolivia.jpeg' },
+            { id: 2, country: 'SUDÁFRICA', name: 'Khanyisa Mdaka', photo: 'sudafrica.jpeg' },
+            { id: 3, country: 'MÉXICO', name: 'Kelin Saavedra', photo: 'mexico.jpeg' },
+            { id: 4, country: 'ARGENTINA', name: 'Thais Espinoza', photo: 'argentina.jpeg' },
+            { id: 5, country: 'ESPAÑA', name: 'Ayde Angelina Caberos Vela', photo: 'espana.jpeg' },
+            { id: 6, country: 'CHILE', name: 'Luciana Velasco', photo: 'chile.jpeg' }
         ];
 
         let isSubmitting = false;
@@ -329,7 +329,7 @@
             const candidate = CANDIDATES.find(c => c.id === id);
             if (!candidate) return;
 
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbybrOFCrPioSqHA22drvlZHmhhslQc-cpO-rybk-BbtAeJlJ3U9_WvDrwC7OIJe41lb/exec')) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PEGA_AQUI')) {
                 showToast('Error: falta configurar la URL de Google Sheets.');
                 return;
             }
